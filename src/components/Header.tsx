@@ -155,9 +155,7 @@ export function Header({
           onClick={(e) => handleLinkClick(e, 'home')}
           aria-label="Marie-Louise Kierkegaard"
         >
-          <span>MARIE</span>
-          <span className="brand-dash" aria-hidden="true" />
-          <span>LOUISE KIERKEGAARD</span>
+          MARIE-LOUISE KIERKEGAARD
         </a>
 
         <div className="header-utilities">

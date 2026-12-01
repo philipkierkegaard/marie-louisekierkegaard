@@ -6,11 +6,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-inner">
           <div>
-            <div className="footer-brand" aria-label="Marie-Louise Kierkegaard">
-              <span>MARIE</span>
-              <span className="brand-dash" aria-hidden="true" />
-              <span>LOUISE KIERKEGAARD</span>
-            </div>
+            <div className="footer-brand">MARIE-LOUISE KIERKEGAARD</div>
             <p className="footer-tagline">{COPY.footer.tagline}</p>
           </div>
 
