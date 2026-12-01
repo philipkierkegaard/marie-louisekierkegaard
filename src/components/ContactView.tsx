@@ -15,6 +15,9 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
   useEffect(() => {
@@ -23,6 +26,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     if (piece) {
       setMessage(`Hello Marie-Louise, I would like to inquire about ${piece.title}.`);
       setSubmittedName(null);
+      setSubmitError(null);
     }
   }, [pieces, preselectedPieceId]);
 
@@ -68,6 +72,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
 
     const syncAria = (el: EventTarget | null, announce = false) => {
       if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+      if (el.name === 'website') return;
 
       const isInvalid = supportsUserInvalid
         ? el.matches(':user-invalid')
@@ -99,13 +104,14 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
       el.classList.toggle('user-invalid-fallback', !isValid);
     };
 
-    form.querySelectorAll('input, textarea').forEach((el) => {
+    form.querySelectorAll('input:not([name="website"]), textarea').forEach((el) => {
       el.setAttribute('aria-invalid', 'false');
     });
 
     const handleBlur = (e: FocusEvent) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
           state.hasBlurred = true;
@@ -119,6 +125,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     const handleInput = (e: Event) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
           state.hasInteracted = true;
@@ -132,6 +139,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     const handleInvalid = (e: Event) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           dirtyState.set(target, { hasInteracted: true, hasBlurred: true });
           updateFallbackClass(target);
@@ -153,17 +161,44 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     };
   }, [submittedName]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = formRef.current;
-    if (!form) return;
+    if (!form || isSubmitting) return;
 
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
 
-    setSubmittedName(name.trim());
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setSubmitError(data.error || t.form.sendError);
+        return;
+      }
+
+      setSubmittedName(name.trim());
+    } catch {
+      setSubmitError(t.form.sendError);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -206,6 +241,20 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
               </div>
             ) : (
               <form ref={formRef} className="inquiry-form" onSubmit={handleSubmit} noValidate>
+                {/* Invisible honeypot field to quietly catch spam bots */}
+                <div className="visually-hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 <div className="form-field">
                   <label htmlFor="contact-name" className="form-label">
                     {t.form.nameLabel}
@@ -221,6 +270,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     data-error="contact-name-error"
+                    disabled={isSubmitting}
                   />
                   <div id="contact-name-error" className="form-error">
                     {t.form.nameError}
@@ -242,6 +292,7 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
                     data-error="contact-email-error"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    disabled={isSubmitting}
                   />
                   <div id="contact-email-error" className="form-error">
                     {t.form.emailError}
@@ -262,15 +313,22 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
                     data-error="contact-message-error"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    disabled={isSubmitting}
                   />
                   <div id="contact-message-error" className="form-error">
                     {t.form.messageError}
                   </div>
                 </div>
 
+                {submitError && (
+                  <p className="form-submit-error" role="alert">
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="form-actions">
-                  <button type="submit" className="btn-primary">
-                    {t.form.submit}
+                  <button type="submit" className="btn-primary" disabled={isSubmitting}>
+                    {isSubmitting ? t.form.submitting : t.form.submit}
                   </button>
                 </div>
               </form>

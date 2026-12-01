@@ -5,9 +5,12 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Local env files
+# Local env & Cloudflare files
 .env
 .env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
 
 # macOS & editor files
 .DS_Store

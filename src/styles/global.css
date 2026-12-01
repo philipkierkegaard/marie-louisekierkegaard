@@ -1587,6 +1587,21 @@ dialog::backdrop {
   padding-block-start: 0.35rem;
 }
 
+.form-submit-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--accent-error-bg);
+  border: 1px solid var(--accent-garnet);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--accent-garnet);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .mailto-link {
   font-size: 0.8125rem;
   font-weight: 300;

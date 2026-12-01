@@ -99,9 +99,12 @@ export const COPY = {
       messagePlaceholder: 'Tell me about the piece you are interested in…',
       messageError: 'Please write a short message (at least 10 characters).',
       submit: 'Send Inquiry',
+      submitting: 'Sending…',
+      sendError:
+        'Could not send your message right now. Please try again or email info@marie-louisekierkegaard.com directly.',
       successTitle: 'Thank you for your inquiry',
       successBody: (name: string) =>
-        `Thank you, ${name}. Your message has been prepared for Marie-Louise Kierkegaard’s studio. We respond personally within two business days.`,
+        `Thank you, ${name}. Your message has been sent to Marie-Louise Kierkegaard’s studio. We will respond personally as soon as possible.`,
       sendAnother: 'Send Another Inquiry',
     },
   },
