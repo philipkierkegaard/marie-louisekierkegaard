@@ -48,10 +48,13 @@ export function Header({
         (menu.matches(':popover-open') || menu.classList.contains(':popover-open'));
 
       header.classList.add('is-measuring');
-      header.classList.add('is-wide');
-      menu.removeAttribute('popover');
 
-      const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+      let fitsInline = false;
+      if (currentWidth >= 760) {
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+        fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+      }
 
       if (fitsInline) {
         header.classList.add('is-wide');
@@ -110,9 +113,9 @@ export function Header({
             popoverTarget="site-menu"
             popoverTargetAction="toggle"
             aria-controls="site-menu"
+            aria-label={COPY.nav.menu}
           >
-            <Menu size={15} strokeWidth={1.4} aria-hidden="true" />
-            <span>{COPY.nav.menu}</span>
+            <Menu size={20} strokeWidth={1.35} aria-hidden="true" />
           </button>
 
           <ul ref={menuRef} id="site-menu" className="site-menu" popover="auto">

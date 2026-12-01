@@ -97,6 +97,17 @@ export function PieceDetailDialog({
     >
       {piece && (
         <>
+          <form method="dialog" className="dialog-close-form">
+            <button
+              type="submit"
+              className="dialog-close-btn"
+              aria-label={COPY.detail.close}
+              autoFocus
+            >
+              <X size={18} strokeWidth={1.4} aria-hidden="true" />
+            </button>
+          </form>
+
           <div className="piece-dialog-media">
             <div className="piece-dialog-stage">
               <img
@@ -148,17 +159,6 @@ export function PieceDetailDialog({
           </div>
 
           <div className="piece-dialog-content">
-            <form method="dialog">
-              <button
-                type="submit"
-                className="dialog-close-btn"
-                aria-label={COPY.detail.close}
-                autoFocus
-              >
-                <X size={18} strokeWidth={1.4} aria-hidden="true" />
-              </button>
-            </form>
-
             <div className="piece-dialog-eyebrow">
               <span>{COPY.categories[piece.category]}</span>
             </div>
