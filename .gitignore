@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local env files
+.env
+.env.*
+
+# macOS & editor files
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
