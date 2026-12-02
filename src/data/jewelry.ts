@@ -11,50 +11,53 @@ export interface JewelryPiece {
   priceDkk: number | null;
   /** Gold karat purity (e.g., 18 for 18k) */
   goldKarat: number;
-  /** Total number of diamonds in the piece (0 if none) */
-  diamonds: number;
+  /** Total diamond carat weight formatted for display (null if no diamonds) */
+  diamondCarat: string | null;
   /** First image is head-on/primary; additional entries are alternate/side viewing angles */
   images: string[];
   /** Optional CSS object-position for fine-tuning focal framing */
   imagePosition?: string;
+  /** Optional object-fit override for primary grid image when subject sits close to horizontal edges */
+  primaryImageFit?: 'cover' | 'contain';
   alt: string;
 }
 
 /**
  * MARIE-LOUISE KIERKEGAARD — Collection Catalog
- * Update prices, `goldKarat`, or `diamonds` count below anytime.
+ * Update prices, `goldKarat`, or `diamondCarat` below anytime.
  */
 export const JEWELRY_PIECES: JewelryPiece[] = [
   {
     id: 'amalfi',
     title: 'Amalfi',
     category: 'earrings',
-    priceEur: 2450,
-    priceDkk: 18200,
+    priceEur: 5630,
+    priceDkk: 42000,
     goldKarat: 18,
-    diamonds: 20,
-    images: ['/images/amalfi_1.jpg', '/images/amalfi_2.JPG'],
-    alt: 'Amalfi 18k gold hoop earrings with diamonds',
+    diamondCarat: '0.90',
+    images: ['/images/amalfi_2.JPG', '/images/amalfi_1.jpg'],
+    primaryImageFit: 'contain',
+    alt: 'Amalfi 18k gold hoop earrings with 0.90 carat diamonds',
   },
   {
     id: 'amalfi-ii',
     title: 'Amalfi II',
     category: 'earrings',
-    priceEur: 2650,
-    priceDkk: 19800,
+    priceEur: 10050,
+    priceDkk: 75000,
     goldKarat: 18,
-    diamonds: 24,
+    diamondCarat: '2.60',
     images: ['/images/amalfi_II_2.jpg'],
-    alt: 'Amalfi II 18k gold hoop earrings with diamonds',
+    alt: 'Amalfi II 18k gold hoop earrings with 2.60 carat diamonds',
   },
   {
     id: 'roccia',
     title: 'Roccia',
     category: 'earrings',
-    priceEur: 980,
-    priceDkk: 7300,
+    priceEur: 3550,
+    priceDkk: 26500,
     goldKarat: 18,
-    diamonds: 0,
+    diamondCarat: null,
     images: ['/images/roccia.jpg'],
     alt: 'Roccia 18k gold hoop earrings',
   },
@@ -62,90 +65,90 @@ export const JEWELRY_PIECES: JewelryPiece[] = [
     id: 'amalfi-ring',
     title: 'Amalfi Ring',
     category: 'rings',
-    priceEur: 2200,
-    priceDkk: 16400,
+    priceEur: 2780,
+    priceDkk: 20750,
     goldKarat: 18,
-    diamonds: 16,
+    diamondCarat: '0.45',
     images: ['/images/amalfi_ring.jpg'],
-    alt: 'Amalfi Ring in 18k gold with diamonds',
+    alt: 'Amalfi Ring in 18k gold with 0.45 carat diamonds',
   },
   {
     id: 'etna',
     title: 'Etna',
     category: 'rings',
-    priceEur: 1950,
-    priceDkk: 14500,
+    priceEur: 4960,
+    priceDkk: 37000,
     goldKarat: 18,
-    diamonds: 1,
+    diamondCarat: '0.30',
     images: ['/images/etna_2.jpg'],
-    alt: 'Etna 18k gold ring with 1 diamond',
+    alt: 'Etna 18k gold ring with 0.30 carat diamond',
   },
   {
     id: 'fiora',
     title: 'Fiora',
     category: 'rings',
-    priceEur: 2850,
-    priceDkk: 21200,
+    priceEur: 3320,
+    priceDkk: 24750,
     goldKarat: 18,
-    diamonds: 6,
+    diamondCarat: '0.18',
     images: ['/images/fiora_1.jpg', '/images/fiora_2.jpg', '/images/fiora_3.jpg'],
-    alt: 'Fiora 18k gold floral ring with diamonds',
+    alt: 'Fiora 18k gold floral ring with 0.18 carat diamonds',
   },
   {
     id: 'fleur',
     title: 'Fleur',
     category: 'rings',
-    priceEur: 2100,
-    priceDkk: 15600,
+    priceEur: 2110,
+    priceDkk: 15750,
     goldKarat: 18,
-    diamonds: 3,
+    diamondCarat: '0.05',
     images: ['/images/fleur_1.jpg', '/images/fleur_2.jpg'],
-    alt: 'Fleur 18k gold floral ring with 3 diamonds',
+    alt: 'Fleur 18k gold floral ring with 0.05 carat diamonds',
   },
   {
     id: 'jasmine',
     title: 'Jasmine',
     category: 'rings',
-    priceEur: 2450,
-    priceDkk: 18200,
+    priceEur: 2710,
+    priceDkk: 20250,
     goldKarat: 18,
-    diamonds: 6,
+    diamondCarat: '0.15',
     images: ['/images/jasmine_1.jpg', '/images/jasmine_2.jpg'],
-    alt: 'Jasmine 18k gold ring with diamonds',
+    alt: 'Jasmine 18k gold ring with 0.15 carat diamonds',
   },
   {
     id: 'paeonia',
     title: 'Paeonia',
     category: 'rings',
-    priceEur: 2300,
-    priceDkk: 17100,
+    priceEur: 3450,
+    priceDkk: 25750,
     goldKarat: 18,
-    diamonds: 6,
+    diamondCarat: '0.32',
     images: ['/images/paeonia.jpg'],
-    alt: 'Paeonia 18k gold ring with diamonds',
+    alt: 'Paeonia 18k gold ring with 0.32 carat diamonds',
   },
   {
     id: 'palma',
     title: 'Palma',
     category: 'rings',
-    priceEur: 1450,
-    priceDkk: 10800,
+    priceEur: 1680,
+    priceDkk: 12500,
     goldKarat: 18,
-    diamonds: 5,
+    diamondCarat: '0.075',
     images: ['/images/palma_1.JPG'],
-    alt: 'Palma 18k gold ring with diamonds',
+    alt: 'Palma 18k gold ring with 0.075 carat diamonds',
   },
   {
     id: 'roma',
     title: 'Roma',
     category: 'necklaces',
-    priceEur: 1850,
-    priceDkk: 13800,
+    priceEur: 3850,
+    priceDkk: 28750,
     goldKarat: 18,
-    diamonds: 1,
+    diamondCarat: '0.05',
     images: ['/images/roma.jpg'],
     imagePosition: 'center 75%',
-    alt: 'Roma 18k gold cross necklace with 1 diamond',
+    alt: 'Roma 18k gold cross necklace with 0.05 carat diamond',
   },
 ];
 
@@ -158,17 +161,16 @@ export function formatPrice(piece: JewelryPiece, currency: Currency): string {
   return `€${piece.priceEur.toLocaleString('en-US')}`;
 }
 
-export function formatGoldPurity(piece: JewelryPiece): string {
+export function formatPieceSummary(piece: JewelryPiece): string {
+  if (piece.diamondCarat) {
+    return `${piece.goldKarat}k gold · ${piece.diamondCarat} ct diamonds`;
+  }
   return `${piece.goldKarat}k gold`;
 }
 
-export function formatDiamondCount(piece: JewelryPiece): string | null {
-  if (piece.diamonds <= 0) return null;
-  return piece.diamonds === 1 ? '1 diamond' : `${piece.diamonds} diamonds`;
-}
-
-export function formatPieceSummary(piece: JewelryPiece): string {
-  const gold = formatGoldPurity(piece);
-  const diamonds = formatDiamondCount(piece);
-  return diamonds ? `${gold} · ${diamonds}` : gold;
+export function formatPieceDetailLine(piece: JewelryPiece): string {
+  if (piece.diamondCarat) {
+    return `${piece.title} handcrafted in ${piece.goldKarat}k gold set with a total of ${piece.diamondCarat} carat diamonds.`;
+  }
+  return `${piece.title} handcrafted in ${piece.goldKarat}k gold.`;
 }

@@ -1,6 +1,7 @@
 export const COPY = {
   nav: {
     works: 'Shop',
+    bespoke: 'Bespoke',
     about: 'About',
     contact: 'Contact',
     menu: 'Menu',
@@ -10,11 +11,11 @@ export const COPY = {
   home: {
     heroAria: 'Featured editorial photography',
     triptychAria: 'Curated highlights',
-    leftCaption: 'The Collection',
+    leftCaption: 'All Jewelry',
     rightCaption: 'Fiora',
     small1Caption: 'Necklaces',
     small2Caption: 'Fleur',
-    small3Caption: 'The Atelier',
+    small3Caption: 'About',
     image2Alt: 'Fiora sculptural floral yellow gold and diamond ring resting on Debussy piano sheet music',
     image3Alt: 'Hands wearing handcrafted yellow gold rings and bracelets against natural pale linen',
     small1Alt: 'Delicate gold diamond solitaire necklace resting across a vintage handwritten Danish letter',
@@ -22,7 +23,7 @@ export const COPY = {
     small3Alt: 'Editorial portrait wearing handcrafted gold hoops, filigree cross necklace, rings, and bangle in a pale yellow room',
   },
   categories: {
-    all: 'All Pieces',
+    all: 'All jewelry',
     earrings: 'Earrings',
     rings: 'Rings',
     necklaces: 'Necklaces',
@@ -33,14 +34,15 @@ export const COPY = {
     earrings:
       'Discover the earrings of Marie-Louise Kierkegaard. Handcrafted in 18k gold and adorned with diamonds.',
     rings:
-      'Discover the rings of Marie-Louise Kierkegaard. Each ring is handcrafted in 18k gold and set with natural diamonds. Designed and made to be worn and cherished for years to come.',
-    necklaces: 'Discover the necklaces of Marie-Louise Kierkegaard.',
+      'Discover the rings of Marie-Louise Kierkegaard. Each ring is handcrafted in 18k gold and set with natural diamonds.',
+    necklaces:
+      'Discover the necklaces of Marie-Louise Kierkegaard. Each necklace is handcrafted in 18k gold and set with natural diamonds.',
     bracelets:
       'Discover the bracelets of Marie-Louise Kierkegaard. Each piece is handcrafted in 18k gold with diamonds.',
   },
   gallery: {
     empty: 'No pieces are currently listed in this category — please inquire for bespoke creations.',
-    resetFilter: 'Show all pieces',
+    resetFilter: 'Show all jewelry',
     pieceCountSingle: '1 piece',
     pieceCountPlural: (n: number) => `${n} pieces`,
     priceNote: 'All pieces are handcrafted in Copenhagen and available exclusively by direct inquiry.',
@@ -62,6 +64,14 @@ export const COPY = {
     close: 'Close search',
     noResults: 'No jewelry pieces found for that search.',
     prompt: 'Type to search across earrings, rings, necklaces, and bracelets.',
+  },
+  bespoke: {
+    heading: 'Bespoke',
+    subheading: 'Jewelry, made uniquely yours.',
+    intro:
+      'For any bespoke inquiries, personalisations or further information, please feel free to get in touch.',
+    ctaButton: 'Get in Touch',
+    imageAlt: 'Black-and-white film photograph of Marie-Louise Kierkegaard hand-carving jewelry wax at the goldsmith workbench beside a spirit lamp',
   },
   about: {
     heading: 'About Marie-Louise Kierkegaard',

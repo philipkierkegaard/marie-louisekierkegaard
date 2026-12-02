@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   Currency,
-  formatDiamondCount,
-  formatGoldPurity,
+  formatPieceDetailLine,
   formatPrice,
   JewelryPiece,
 } from '../data/jewelry';
@@ -169,18 +168,7 @@ export function PieceDetailDialog({
 
             <p className="piece-dialog-price">{formatPrice(piece, currency)}</p>
 
-            <dl className="piece-specs">
-              <div className="piece-spec-row">
-                <dt>{COPY.detail.gold}</dt>
-                <dd>{formatGoldPurity(piece)}</dd>
-              </div>
-              {formatDiamondCount(piece) && (
-                <div className="piece-spec-row">
-                  <dt>{COPY.detail.diamonds}</dt>
-                  <dd>{formatDiamondCount(piece)}</dd>
-                </div>
-              )}
-            </dl>
+            <p className="piece-dialog-description">{formatPieceDetailLine(piece)}</p>
 
             <div className="piece-dialog-actions">
               <button

@@ -2,7 +2,6 @@ interface ContactPayload {
   name?: unknown;
   email?: unknown;
   message?: unknown;
-  website?: unknown;
 }
 
 const MAX_BODY_BYTES = 10_000;
@@ -53,12 +52,6 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     payload = JSON.parse(rawBody) as ContactPayload;
   } catch {
     return jsonResponse({ error: 'Invalid JSON payload.' }, 400);
-  }
-
-  // Quietly succeed for bot submissions that fill the hidden honeypot field
-  if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
-    console.log(JSON.stringify({ event: 'contact_honeypot_blocked' }));
-    return jsonResponse({ ok: true }, 200);
   }
 
   const name = typeof payload.name === 'string' ? payload.name.trim() : '';

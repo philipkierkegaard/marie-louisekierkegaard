@@ -1,6 +1,5 @@
 import {
   Currency,
-  formatPieceSummary,
   formatPrice,
   JewelryCategory,
   JewelryPiece,
@@ -96,14 +95,18 @@ export function GalleryView({
                     onClick={() => onSelectPiece(piece)}
                     aria-label={`${piece.title} — ${formatPrice(piece, currency)}`}
                   >
-                    <div className={`jewelry-media ${secondaryImage ? 'has-alt-view' : ''}`}>
+                    <div
+                      className={`jewelry-media ${secondaryImage ? 'has-alt-view' : ''} ${
+                        piece.primaryImageFit === 'contain' ? 'is-contain-primary' : ''
+                      }`}
+                    >
                       <img
                         src={primaryImage}
                         alt={piece.alt}
                         className="jewelry-img-primary"
                         style={imgStyle}
                         width={900}
-                        height={900}
+                        height={1080}
                         fetchPriority={isLcpCandidate ? 'high' : undefined}
                         loading={isBelowFold ? 'lazy' : undefined}
                       />
@@ -115,7 +118,7 @@ export function GalleryView({
                           className="jewelry-img-secondary"
                           style={imgStyle}
                           width={900}
-                          height={900}
+                          height={1080}
                           fetchPriority="low"
                           loading="lazy"
                         />
@@ -126,8 +129,6 @@ export function GalleryView({
                       <h2 className="jewelry-title">{piece.title}</h2>
                       <span className="jewelry-price">{formatPrice(piece, currency)}</span>
                     </div>
-
-                    <p className="jewelry-materials">{formatPieceSummary(piece)}</p>
                   </button>
                 </article>
               );

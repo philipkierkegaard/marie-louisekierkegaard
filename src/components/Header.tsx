@@ -3,7 +3,7 @@ import { ChevronDown, Menu, Search } from 'lucide-react';
 import { Currency } from '../data/jewelry';
 import { COPY } from '../data/translations';
 
-export type PageRoute = 'home' | 'works' | 'about' | 'contact';
+export type PageRoute = 'home' | 'works' | 'bespoke' | 'about' | 'contact';
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -50,7 +50,7 @@ export function Header({
       header.classList.add('is-measuring');
 
       let fitsInline = false;
-      if (currentWidth >= 760) {
+      if (currentWidth >= 860) {
         header.classList.add('is-wide');
         menu.removeAttribute('popover');
         fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
@@ -127,6 +127,16 @@ export function Header({
                 onClick={(e) => handleLinkClick(e, 'works')}
               >
                 {COPY.nav.works}
+              </a>
+            </li>
+            <li>
+              <a
+                href="#bespoke"
+                className="nav-link"
+                aria-current={currentPage === 'bespoke' ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, 'bespoke')}
+              >
+                {COPY.nav.bespoke}
               </a>
             </li>
             <li>

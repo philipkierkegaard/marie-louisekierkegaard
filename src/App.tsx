@@ -3,6 +3,7 @@ import { Currency, JEWELRY_PIECES, JewelryPiece } from './data/jewelry';
 import { Header, PageRoute } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { CategoryFilter, GalleryView } from './components/GalleryView';
+import { BespokeView } from './components/BespokeView';
 import { PieceDetailDialog } from './components/PieceDetailDialog';
 import { SearchDialog } from './components/SearchDialog';
 import { AboutView } from './components/AboutView';
@@ -11,7 +12,8 @@ import { Footer } from './components/Footer';
 
 function parseHashRoute(): PageRoute {
   const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (hash === 'works' || hash === 'jewelry') return 'works';
+  if (hash === 'works' || hash === 'jewelry' || hash === 'shop') return 'works';
+  if (hash === 'bespoke') return 'bespoke';
   if (hash === 'about') return 'about';
   if (hash === 'contact') return 'contact';
   return 'home';
@@ -23,7 +25,6 @@ export function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [selectedPiece, setSelectedPiece] = useState<JewelryPiece | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [inquiryPieceId, setInquiryPieceId] = useState('');
 
   // Sync browser back/forward navigation with hash
   useEffect(() => {
@@ -55,9 +56,12 @@ export function App() {
     }
   };
 
-  const handleInquirePiece = (piece: JewelryPiece) => {
+  const handleInquirePiece = () => {
     setSelectedPiece(null);
-    setInquiryPieceId(piece.id);
+    navigate('contact');
+  };
+
+  const handleInquireBespoke = () => {
     navigate('contact');
   };
 
@@ -90,14 +94,11 @@ export function App() {
           />
         )}
 
+        {page === 'bespoke' && <BespokeView onInquireBespoke={handleInquireBespoke} />}
+
         {page === 'about' && <AboutView onGoToContact={() => navigate('contact')} />}
 
-        {page === 'contact' && (
-          <ContactView
-            pieces={JEWELRY_PIECES}
-            preselectedPieceId={inquiryPieceId}
-          />
-        )}
+        {page === 'contact' && <ContactView />}
       </main>
 
       <Footer />

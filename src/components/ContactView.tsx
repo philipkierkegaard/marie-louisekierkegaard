@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { JewelryPiece } from '../data/jewelry';
 import { COPY } from '../data/translations';
 
-interface ContactViewProps {
-  pieces: JewelryPiece[];
-  preselectedPieceId: string;
-}
-
-export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
+export function ContactView() {
   const t = COPY.contact;
   const formRef = useRef<HTMLFormElement>(null);
   const announcerRef = useRef<HTMLDivElement>(null);
@@ -15,20 +9,9 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [website, setWebsite] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!preselectedPieceId) return;
-    const piece = pieces.find((p) => p.id === preselectedPieceId);
-    if (piece) {
-      setMessage(`Hello Marie-Louise, I would like to inquire about ${piece.title}.`);
-      setSubmittedName(null);
-      setSubmitError(null);
-    }
-  }, [pieces, preselectedPieceId]);
 
   // Synchronize aria-invalid, conditional aria-describedby, polite live announcements,
   // and fallback class for browsers lacking :user-invalid (modern-web-guidance: validate-input-after-interaction)
@@ -72,7 +55,6 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
 
     const syncAria = (el: EventTarget | null, announce = false) => {
       if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
-      if (el.name === 'website') return;
 
       const isInvalid = supportsUserInvalid
         ? el.matches(':user-invalid')
@@ -104,14 +86,13 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
       el.classList.toggle('user-invalid-fallback', !isValid);
     };
 
-    form.querySelectorAll('input:not([name="website"]), textarea').forEach((el) => {
+    form.querySelectorAll('input, textarea').forEach((el) => {
       el.setAttribute('aria-invalid', 'false');
     });
 
     const handleBlur = (e: FocusEvent) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
           state.hasBlurred = true;
@@ -125,7 +106,6 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     const handleInput = (e: Event) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
           state.hasInteracted = true;
@@ -139,7 +119,6 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
     const handleInvalid = (e: Event) => {
       const target = e.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
-        if (target.name === 'website') return;
         if (!supportsUserInvalid) {
           dirtyState.set(target, { hasInteracted: true, hasBlurred: true });
           updateFallbackClass(target);
@@ -182,7 +161,6 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
-          website,
         }),
       });
 
@@ -206,10 +184,10 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
       <div className="container">
         <div className="contact-column">
           <header className="contact-header">
-            <div className="eyebrow">{t.eyebrow}</div>
-            <h1 id="contact-heading" className="page-heading">
+            <h1 id="contact-heading" className="about-heading bespoke-title">
               {t.heading}
             </h1>
+            <p className="bespoke-subheading">{t.eyebrow}</p>
             <p className="contact-intro">
               {t.intro}
               <a href={`mailto:${t.email}`} className="contact-inline-email">
@@ -241,20 +219,6 @@ export function ContactView({ pieces, preselectedPieceId }: ContactViewProps) {
               </div>
             ) : (
               <form ref={formRef} className="inquiry-form" onSubmit={handleSubmit} noValidate>
-                {/* Invisible honeypot field to quietly catch spam bots */}
-                <div className="visually-hidden" aria-hidden="true">
-                  <label htmlFor="contact-website">Website</label>
-                  <input
-                    id="contact-website"
-                    name="website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                  />
-                </div>
-
                 <div className="form-field">
                   <label htmlFor="contact-name" className="form-label">
                     {t.form.nameLabel}
