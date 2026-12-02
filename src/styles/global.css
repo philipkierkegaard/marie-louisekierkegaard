@@ -717,14 +717,23 @@ a {
   position: absolute;
   inset: 0;
   opacity: 0;
+  pointer-events: none;
 }
 
-.jewelry-card-trigger:hover .jewelry-media:not(.has-alt-view) .jewelry-img-primary,
+@media (hover: hover) and (pointer: fine) {
+  .jewelry-card-trigger:hover .jewelry-media:not(.has-alt-view) .jewelry-img-primary {
+    transform: scale(1.03);
+  }
+
+  .jewelry-card-trigger:hover .jewelry-media.has-alt-view .jewelry-img-secondary {
+    opacity: 1;
+  }
+}
+
 .jewelry-card-trigger:focus-visible .jewelry-media:not(.has-alt-view) .jewelry-img-primary {
   transform: scale(1.03);
 }
 
-.jewelry-card-trigger:hover .jewelry-media.has-alt-view .jewelry-img-secondary,
 .jewelry-card-trigger:focus-visible .jewelry-media.has-alt-view .jewelry-img-secondary {
   opacity: 1;
 }
@@ -810,6 +819,8 @@ a {
    prevent-page-scroll-under-modal-dialog)
    ============================================================ */
 dialog:modal {
+  position: fixed;
+  inset: 0;
   overscroll-behavior: contain;
   margin: auto;
   padding: 0;
@@ -828,7 +839,6 @@ dialog::backdrop {
 
 /* Piece Detail Modal */
 .piece-dialog {
-  position: relative;
   inline-size: min(94dvw, 960px);
   max-block-size: 90dvh;
 }
